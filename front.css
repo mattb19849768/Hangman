@@ -1,0 +1,145 @@
+/* ===========================
+   FRONT PAGE LAYOUT
+   =========================== */
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    background: #ffffff;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.settings-btn {
+    font-size: 1.2rem;
+}
+
+.main-container {
+    width: 90%;
+    max-width: 500px;
+    margin: 30px auto;
+    text-align: center;
+}
+
+.title-center {
+    text-align: center;
+    width: 100%;
+}
+
+.player-row {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+.player-row select {
+    flex: 1;
+}
+
+
+
+
+/* ===========================
+   PANELS
+   =========================== */
+
+.panel {
+    background: #fff;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.panel h2 {
+    margin-bottom: 10px;
+}
+
+.panel select {
+    width: 100%;
+    padding: 10px;
+    font-size: 1rem;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+/* ===========================
+   START + GAME HUB BUTTONS
+   =========================== */
+
+.start-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.start-btn {
+    background: #28a745;
+    color: #fff;
+    font-size: 1.2rem;
+}
+
+.hub-btn {
+    background: #17a2b8;
+    color: #fff;
+    font-size: 1.2rem;
+}
+
+/* Stack vertically on small screens */
+@media (max-width: 480px) {
+    .start-buttons {
+        flex-direction: column;
+    }
+}
+
+/* ===========================
+   THEME GRID (FRONT PAGE)
+   =========================== */
+
+.theme-grid {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+/* ===========================
+   AVATAR GRID
+   =========================== */
+
+.avatar-grid {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+/* ===========================
+   INPUTS
+   =========================== */
+
+.input {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 1rem;
+}
+
+#settingsPlayerSelect {
+    width: 100%;
+    padding: 10px;
+    font-size: 1rem;
+}
+
+#deletePlayerBtn {
+    padding: 8px 14px;
+    font-size: 0.9rem;
+    width: auto;
+    align-self: flex-start;
+}
+
+#closeSettingsBtn {
+    display: block;
+    margin: 25px auto 0 auto;
+    width: 150px;
+}

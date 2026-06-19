@@ -1,0 +1,142 @@
+/* ===========================
+   GAME PAGE LAYOUT
+   =========================== */
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    background: transparent;
+    box-shadow: none;
+}
+
+.header h1, .header button {
+    text-shadow: 0 0 6px rgba(0,0,0,0.7);
+}
+
+
+
+.xp-box {
+    display: flex;
+    flex-direction: column;
+    text-align: right;
+    font-size: 0.9rem;
+}
+
+.game-container {
+    width: 90%;
+    max-width: 500px;
+    margin: 25px auto;
+    text-align: center;
+}
+
+.hangman-img {
+    display: inline-block;
+}
+
+
+/* ===========================
+   HANGMAN SVG AREA
+   =========================== */
+
+.hangman-img {
+    width: 220px;
+    height: 220px;
+    margin: 0 auto;
+}
+
+.hangman-img svg {
+    width: 100%;
+    height: 100%;
+}
+
+/* ===========================
+   WORD DISPLAY
+   =========================== */
+
+.word-display {
+    font-size: 2rem;
+    letter-spacing: 8px;
+    margin-top: 20px;
+    font-weight: bold;
+}
+
+/* ===========================
+   WRONG LETTERS
+   =========================== */
+
+.wrong-letters {
+    margin-top: 15px;
+    font-size: 1.2rem;
+    color: #dc3545;
+    min-height: 24px;
+}
+
+/* ===========================
+   KEYBOARD
+   =========================== */
+
+.keyboard {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    gap: 8px;
+    margin-top: 25px;
+}
+
+.keyboard button {
+    padding: 10px 0;
+    border-radius: 8px;
+    border: none;
+    background: #007bff;
+    color: #fff;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.keyboard button:disabled {
+    background: #999;
+    cursor: default;
+}
+
+/* ===========================
+   HINT BUTTON
+   =========================== */
+
+.hint-btn {
+    margin-top: 25px;
+    font-size: 1.1rem;
+}
+
+/* ===========================
+   RESPONSIVE
+   =========================== */
+
+@media (max-width: 480px) {
+    .keyboard {
+        grid-template-columns: repeat(7, 1fr);
+    }
+
+    .word-display {
+        font-size: 1.6rem;
+        letter-spacing: 6px;
+    }
+}
+
+/* ===========================
+   MODAL
+   =========================== */
+
+#resultOverlay .modal {
+    text-align: center;
+}
+
+.category-display {
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin-bottom: 15px;
+    text-align: center;
+    color: #fff;
+    text-shadow: 0 0 6px rgba(0,0,0,0.7);
+}

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Hangman — Gameplay</title>
+
+    <!-- Shared + Page CSS -->
+    <link rel="stylesheet" href="shared.css">
+    <link rel="stylesheet" href="game.css">
+</head>
+
+<body>
+
+    <!-- ===========================
+         HEADER
+    ============================ -->
+    <header class="header">
+        <button id="backBtn" class="btn btn-info">⬅ Back</button>
+        <h1>Hangman XP</h1>
+        <div class="xp-box">
+            <span id="levelDisplay">Lvl 1</span>
+            <span id="xpDisplay">0 XP</span>
+            <span id="streakDisplay">🔥 0</span>
+        </div>
+    </header>
+
+    <!-- ===========================
+         MAIN GAME AREA
+    ============================ -->
+    <main class="game-container">
+	
+	<div id="categoryDisplay" class="category-display"></div>
+
+
+        <!-- HANGMAN SVG -->
+        <div class="hangman-img" id="hangmanContainer">
+            <!-- SVG injected by JS -->
+        </div>
+
+        <!-- WORD DISPLAY -->
+        <div id="wordDisplay" class="word-display"></div>
+
+        <!-- WRONG LETTERS -->
+        <div id="wrongLetters" class="wrong-letters"></div>
+
+        <!-- KEYBOARD -->
+        <div id="keyboard" class="keyboard"></div>
+
+        <!-- HINT BUTTON -->
+        <button id="hintBtn" class="btn btn-primary hint-btn">💡 Hint</button>
+
+    </main>
+	
+	<div id="resultOverlay" class="modal-overlay">
+    <div class="modal">
+<div class="modal-header">
+    <h2 id="resultTitle"></h2>
+</div>
+
+        <p id="resultMessage"></p>
+
+<div class="modal-footer">
+    <button id="playAgainBtn" class="btn btn-primary mt-20">Play Again</button>
+    <button id="menuBtn" class="btn btn-info mt-20">Menu</button>
+</div>
+
+    </div>
+</div>
+
+
+    <!-- ===========================
+         SCRIPTS
+    ============================ -->
+    <script src="shared.js"></script>
+    <script src="game.js"></script>
+
+</body>
+</html>
