@@ -219,7 +219,7 @@ h1, h2, h3 {
 }
 
 html {
-    background: url("images/gallows.jpg") no-repeat center center fixed;
+    background: url("gallows.jpg") no-repeat center center fixed;
     background-size: cover;
 }
 
