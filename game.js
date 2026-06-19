@@ -270,25 +270,36 @@ if (!displayWord.includes("_")) {
    ============================================ */
 
 function giveHint() {
-    const idx = displayWord.indexOf("_");
-    if (idx === -1) return;
+    // Find first unrevealed letter in the actual word
+    let revealIndex = -1;
 
-    const letter = word[idx];
+    for (let i = 0; i < word.length; i++) {
+        if (word[i] !== " " && displayWord[i] === "_") {
+            revealIndex = i;
+            break;
+        }
+    }
 
-    const btn = [...document.querySelectorAll("#keyboard button")]
-        .find(b => b.textContent === letter);
+    if (revealIndex === -1) return; // no hint possible
+
+    const letter = word[revealIndex].toLowerCase();
+
+    // Find the matching keyboard button
+    const btn = document.querySelector(`.key[data-letter="${letter}"]`);
 
     if (btn && !btn.disabled) {
         handleGuess(letter, btn);
-		updateWordDisplay();
-
         btn.disabled = true;
-
-        // XP penalty
-        Shared.addXP(selectedPlayer, -10);
-        loadUIStats();
     }
+
+    // XP penalty
+    Shared.addXP(selectedPlayer, -10);
+    loadUIStats();
+
+    // Update display after reveal
+    updateWordDisplay();
 }
+
 
 
 /* ============================================
