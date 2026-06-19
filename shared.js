@@ -9,8 +9,9 @@ const CATEGORIES = [
     "Star Wars",
     "Marvel",
 	"Countries",
-	"Capitals",
-	"Pokemon"
+	"Capital cities",
+	"Pokemon",
+	"Disney characters"
 ];
 
 /* ============================================

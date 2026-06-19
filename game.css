@@ -88,6 +88,7 @@
     justify-content: center;
     gap: 6px;
     margin-bottom: 8px;
+	    flex-wrap: nowrap;
 }
 
 .key {
@@ -171,7 +172,9 @@
     display: flex;
     justify-content: center;
     align-items: center;
+	    overflow: hidden;
 }
+
 
 .word-display {
     text-align: center;

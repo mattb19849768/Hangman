@@ -83,15 +83,15 @@ const WORD_BANK = {
         // Characters
         "luke skywalker","anakin skywalker","obi wan kenobi","yoda","emperor palpatine",
         "darth vader","darth maul","ahsoka tano","padme amidala","leia organa","han solo",
-        "chewbacca","lando calrissian","rey skywalker","finn","poe dameron","general grievous",
+        "chewbacca","lando calrissian","rey palpatine","finn","poe dameron","general grievous",
         "count dooku","jango fett","boba fett","the mandalorian","din djarin","grogu",
         "sabine wren","ezra bridger","grand admiral thrawn","director krennic","grand moff tarkin",
-        "admiral ackbar","wicket","r2 d2","c 3po",
+        "admiral ackbar","wicket",
 
         // Planets
         "tatooine","coruscant","naboo","mustafar","kamino","geonosis","jakku","kashyyyk",
         "dagobah","hoth","endor","yavin","scarif","jedha","alderaan","dathomir","ahch to",
-        "exegol","bespin"
+        "exegol","bespin","skako minor"
     ],
 
     "Marvel": [
@@ -103,15 +103,15 @@ const WORD_BANK = {
     ],
 
     "Countries": [
-        "united kingdom","united states","canada","mexico","brazil","argentina","france",
+        "united kingdom","united states of america","canada","mexico","brazil","argentina","france",
         "germany","italy","spain","portugal","netherlands","belgium","sweden","norway",
         "finland","denmark","switzerland","austria","poland","greece","turkey","egypt",
         "south africa","nigeria","kenya","india","china","japan","south korea","australia",
-        "new zealand"
+        "new zealand, former yugoslavian republic of macedonia"
     ],
 
-    "Capitals": [
-        "london","washington","ottawa","mexico city","brasilia","buenos aires","paris",
+    "Capital cities": [
+        "london","washington dc","ottawa","mexico city","brasilia","buenos aires","paris",
         "berlin","rome","madrid","lisbon","amsterdam","brussels","stockholm","oslo",
         "helsinki","copenhagen","bern","vienna","warsaw","athens","ankara","cairo",
         "pretoria","abuja","nairobi","new delhi","beijing","tokyo","seoul","canberra",
@@ -124,6 +124,12 @@ const WORD_BANK = {
         "dragonite","gyarados","magikarp","charizard","blastoise","venusaur","machamp",
         "alakazam","gengar","onix","lapras","ditto","articuno","zapdos","moltres","lugia",
         "ho oh","celebi","treecko","torchic","mudkip","gardevoir","absol","metagross"
+    ],
+	
+	    "Disney characters": [
+        "snow white","cinderella","belle","ariel","rapunzel","jasmine","genie",
+        "jafar","mickey mouse","minnie mouse","sleeping beauty","mulan","pocahontas","tiana",
+		"maleficent","ursula","beast","gaston","the seven dwarfs","aladdin","magic carpet","the sultan","daffy duck","donald duck","princess ana","prince charming","king daddy","queen mama","prince peter"
     ]
 };
 
