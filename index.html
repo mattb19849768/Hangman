@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Hangman — Front Page</title>
+
+    <!-- Shared + Page CSS -->
+    <link rel="stylesheet" href="shared.css">
+    <link rel="stylesheet" href="front.css">
+</head>
+
+<body>
+
+    <!-- ===========================
+         HEADER
+    ============================ -->
+	
+	<header class="header">
+    <h1 class="title-center">Hangman XP</h1>
+</header>
+
+
+    <!-- ===========================
+         MAIN CONTENT
+    ============================ -->
+    <main class="main-container">
+
+        <!-- PLAYER SELECTION -->
+        <section class="panel">
+            <h2>Select Player</h2>
+            <div class="player-row">
+    <select id="playerSelect"></select>
+    <button id="settingsBtn" class="btn btn-info settings-btn">⚙️</button>
+</div>
+
+<button id="newPlayerBtn" class="btn btn-primary mt-20">➕ New Player</button>
+
+        </section>
+
+        <!-- CATEGORY DROPDOWN -->
+        <section class="panel mt-20">
+            <h2>Category</h2>
+            <select id="categorySelect"></select>
+        </section>
+
+        <!-- START + GAME HUB BUTTONS -->
+        <div class="start-buttons mt-20">
+            <a href="https://mattb19849768.github.io/Game-hub/" 
+               id="gameHub" 
+               class="btn hub-btn">🏠 Game Hub</a>
+
+            <button id="startGameBtn" class="btn start-btn">▶️ Start Game</button>
+        </div>
+
+    </main>
+
+    <!-- ===========================
+         SETTINGS MODAL
+    ============================ -->
+    <div id="settingsOverlay" class="modal-overlay">
+        <div class="modal">
+
+            <div class="modal-header">
+    <h2>Settings</h2>
+</div>
+
+
+            <!-- TAB HEADERS -->
+            <div class="tab-header">
+                <div class="tab-btn" data-tab="playersTab">Players</div>
+                <div class="tab-btn" data-tab="themesTab">Themes</div>
+                <div class="tab-btn" data-tab="leaderboardTab">Leaderboard</div>
+            </div>
+
+            <!-- PLAYERS TAB -->
+            <div id="playersTab" class="tab-content">
+                <h3>Player Settings</h3>
+
+                <p>Selected Player:</p>
+                <select id="settingsPlayerSelect"></select>
+
+                <button id="deletePlayerBtn" class="btn btn-danger mt-20">🗑 Delete Player</button>
+            </div>
+
+            <!-- THEMES TAB -->
+            <div id="themesTab" class="tab-content">
+                <h3>Theme Selection</h3>
+
+                <p>Player Theme:</p>
+                <div id="playerThemeGrid" class="theme-grid"></div>
+
+                <div class="mt-20 flex gap-10">
+                    <input type="checkbox" id="globalOverrideChk">
+                    <label for="globalOverrideChk">Use Global Theme</label>
+                </div>
+
+                <div id="globalThemeSection" class="mt-20 hidden">
+                    <p>Global Theme:</p>
+                    <div id="globalThemeGrid" class="theme-grid"></div>
+                </div>
+            </div>
+
+            <!-- LEADERBOARD TAB -->
+            <div id="leaderboardTab" class="tab-content">
+                <h3>Leaderboard</h3>
+                <div id="leaderboardList"></div>
+            </div>
+
+ <div class="modal-footer">
+    <button id="closeSettingsBtn" class="btn btn-primary">Close</button>
+</div>
+
+        </div>
+    </div>
+
+    <!-- ===========================
+         NEW PLAYER MODAL
+    ============================ -->
+    <div id="newPlayerOverlay" class="modal-overlay">
+        <div class="modal">
+
+            <h2>New Player</h2>
+
+            <label>Name:</label>
+            <input type="text" id="newPlayerName" class="input">
+
+            <p class="mt-20">Choose Avatar:</p>
+            <div id="avatarGrid" class="avatar-grid"></div>
+
+            <p class="mt-20">Choose Theme:</p>
+            <div id="newPlayerThemeGrid" class="theme-grid"></div>
+
+            <div class="mt-20 flex gap-20">
+                <button id="createPlayerConfirm" class="btn btn-primary">Create</button>
+                <button id="createPlayerCancel" class="btn btn-danger">Cancel</button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ===========================
+         SCRIPTS
+    ============================ -->
+    <script src="shared.js"></script>
+    <script src="front.js"></script>
+
+</body>
+</html>
