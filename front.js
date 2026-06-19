@@ -5,7 +5,6 @@
 document.addEventListener("DOMContentLoaded", () => {
     loadPlayersIntoSelects();
     loadCategories();
-    setupThemeGrids();
     setupAvatarGrid();
     setupTabs();
     setupSettingsModal();
@@ -137,83 +136,7 @@ function loadLeaderboard() {
     });
 }
 
-/* ============================================
-   THEME GRIDS
-   ============================================ */
 
-const THEMES = ["Western", "Space", "Neon", "Forest"];
-
-function setupThemeGrids() {
-    const playerGrid = document.getElementById("playerThemeGrid");
-    const globalGrid = document.getElementById("globalThemeGrid");
-    const newPlayerGrid = document.getElementById("newPlayerThemeGrid");
-
-    THEMES.forEach(theme => {
-        playerGrid.appendChild(makeThemeCard(theme, "player"));
-        globalGrid.appendChild(makeThemeCard(theme, "global"));
-        newPlayerGrid.appendChild(makeThemeCard(theme, "newPlayer"));
-    });
-
-    // Global override toggle
-    const chk = document.getElementById("globalOverrideChk");
-    const section = document.getElementById("globalThemeSection");
-
-    chk.checked = Shared.getGlobalOverride();
-    if (chk.checked) section.classList.remove("hidden");
-
-    chk.addEventListener("change", () => {
-        Shared.setGlobalOverride(chk.checked);
-        if (chk.checked) section.classList.remove("hidden");
-        else section.classList.add("hidden");
-    });
-}
-
-function makeThemeCard(theme, mode) {
-    const wrapper = document.createElement("div");
-    wrapper.style.textAlign = "center";
-
-    const card = document.createElement("div");
-    card.className = `theme-card theme-${theme.toLowerCase()}-card`;
-    card.dataset.theme = theme;
-
-    const label = document.createElement("div");
-    label.className = "theme-label";
-    label.textContent = theme;
-
-    wrapper.appendChild(card);
-    wrapper.appendChild(label);
-
-    card.addEventListener("click", () => {
-        if (mode === "player") {
-            const player = Shared.getSelectedPlayer();
-            if (!player) return;
-
-            player.theme = theme;
-            Shared.updatePlayer(player);
-            highlightSelectedTheme("playerThemeGrid", theme);
-        }
-
-        if (mode === "global") {
-            Shared.setGlobalTheme(theme);
-            highlightSelectedTheme("globalThemeGrid", theme);
-        }
-
-        if (mode === "newPlayer") {
-            newPlayerSelectedTheme = theme;
-            highlightSelectedTheme("newPlayerThemeGrid", theme);
-        }
-    });
-
-    return wrapper;
-}
-
-function highlightSelectedTheme(gridId, theme) {
-    const cards = document.querySelectorAll(`#${gridId} .theme-card`);
-    cards.forEach(c => c.classList.remove("selected"));
-
-    const selected = [...cards].find(c => c.dataset.theme === theme);
-    if (selected) selected.classList.add("selected");
-}
 
 /* ============================================
    AVATAR GRID

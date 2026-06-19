@@ -24,7 +24,7 @@
          MAIN CONTENT
     ============================ -->
     <main class="main-container">
-
+<div class="glass-panel">
         <!-- PLAYER SELECTION -->
         <section class="panel">
             <h2>Select Player</h2>
@@ -51,7 +51,7 @@
 
             <button id="startGameBtn" class="btn start-btn">▶️ Start Game</button>
         </div>
-
+</div>
     </main>
 
     <!-- ===========================
@@ -68,7 +68,6 @@
             <!-- TAB HEADERS -->
             <div class="tab-header">
                 <div class="tab-btn" data-tab="playersTab">Players</div>
-                <div class="tab-btn" data-tab="themesTab">Themes</div>
                 <div class="tab-btn" data-tab="leaderboardTab">Leaderboard</div>
             </div>
 
@@ -82,23 +81,7 @@
                 <button id="deletePlayerBtn" class="btn btn-danger mt-20">🗑 Delete Player</button>
             </div>
 
-            <!-- THEMES TAB -->
-            <div id="themesTab" class="tab-content">
-                <h3>Theme Selection</h3>
-
-                <p>Player Theme:</p>
-                <div id="playerThemeGrid" class="theme-grid"></div>
-
-                <div class="mt-20 flex gap-10">
-                    <input type="checkbox" id="globalOverrideChk">
-                    <label for="globalOverrideChk">Use Global Theme</label>
-                </div>
-
-                <div id="globalThemeSection" class="mt-20 hidden">
-                    <p>Global Theme:</p>
-                    <div id="globalThemeGrid" class="theme-grid"></div>
-                </div>
-            </div>
+ 
 
             <!-- LEADERBOARD TAB -->
             <div id="leaderboardTab" class="tab-content">

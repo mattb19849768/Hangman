@@ -113,55 +113,7 @@ h1, h2, h3 {
     display: block;
 }
 
-/* ===========================
-   THEME PREVIEW CARDS
-   =========================== */
-.theme-card {
-    width: 90px;
-    height: 60px;
-    border-radius: 10px;
-    cursor: pointer;
-    border: 3px solid transparent;
-    transition: 0.2s;
-}
 
-.theme-card.selected {
-    border-color: #007bff;
-}
-
-.theme-label {
-    text-align: center;
-    margin-top: 5px;
-    font-size: 0.9rem;
-}
-
-/* Western */
-.theme-western-card {
-    background: linear-gradient(135deg, #d2a679, #8b5a2b);
-}
-
-/* Space */
-.theme-space-card {
-    background: radial-gradient(circle at top, #00e5ff, #000);
-}
-
-/* Neon */
-.theme-neon-card {
-    background: linear-gradient(135deg, #ff00ff, #6a00ff);
-}
-
-/* Forest */
-.theme-forest-card {
-    background: linear-gradient(135deg, #4caf50, #1b5e20);
-}
-
-/* ===========================
-   THEME TINT FILTERS (Medium)
-   =========================== */
-.theme-western .hangman-img { filter: sepia(0.6) hue-rotate(10deg) saturate(1.4); }
-.theme-space .hangman-img { filter: hue-rotate(180deg) saturate(2) brightness(1.2); }
-.theme-neon .hangman-img { filter: hue-rotate(290deg) saturate(2.2) brightness(1.1); }
-.theme-forest .hangman-img { filter: hue-rotate(90deg) saturate(1.6) brightness(1.1); }
 
 
 
@@ -219,7 +171,7 @@ h1, h2, h3 {
 }
 
 html {
-    background: url("gallows.jpg") no-repeat center center fixed;
+    background: url("images/gallows.jpg") no-repeat center center fixed;
     background-size: cover;
 }
 

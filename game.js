@@ -23,30 +23,21 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (!selectedPlayer) {
         alert("No player selected.");
-        window.location.href = "front.html";
+        window.location.href = "index.html";
         return;
     }
 
-    applyTheme();
     loadUIStats();
     loadWord();
     buildKeyboard();
 
     document.getElementById("backBtn").addEventListener("click", () => {
-        window.location.href = "front.html";
+        window.location.href = "index.html";
     });
 
     document.getElementById("hintBtn").addEventListener("click", giveHint);
 });
 
-/* ============================================
-   THEME APPLICATION
-   ============================================ */
-
-function applyTheme() {
-    const theme = Shared.getActiveTheme();
-    document.body.classList.add(`theme-${theme.toLowerCase()}`);
-}
 
 /* ============================================
    LOAD PLAYER STATS INTO UI
@@ -157,11 +148,45 @@ displayWord = word.split("").map(char => char === " " ? " " : "_");
    ============================================ */
 
 function updateWordDisplay() {
-document.getElementById("wordDisplay").textContent =
-    displayWord.map(l => l === " " ? " / " : l.toUpperCase()).join(" ");
+    const container = document.getElementById("wordDisplay");
+    container.innerHTML = "";
 
+    const words = word.split(" "); // split into separate words
 
+    words.forEach((w, index) => {
+        const line = document.createElement("div");
+        line.className = "word-line";
+
+        w.split("").forEach((char, i) => {
+            const span = document.createElement("span");
+
+            const displayChar = displayWord[word.indexOf(w) + i];
+
+            if (displayChar === " ") {
+                span.textContent = " ";
+            } else {
+                span.textContent = displayChar.toUpperCase();
+                if (displayChar !== "_") span.classList.add("letter-reveal");
+            }
+
+            line.appendChild(span);
+            line.append(" ");
+        });
+
+        // Add slash between words
+        if (index < words.length - 1) {
+            const slash = document.createElement("div");
+            slash.textContent = "/";
+            slash.className = "word-slash";
+            container.appendChild(line);
+            container.appendChild(slash);
+        } else {
+            container.appendChild(line);
+        }
+    });
 }
+
+
 
 function updateWrongLetters() {
     document.getElementById("wrongLetters").textContent =
@@ -182,16 +207,29 @@ function buildKeyboard() {
     const keyboard = document.getElementById("keyboard");
     keyboard.innerHTML = "";
 
-    const letters = "abcdefghijklmnopqrstuvwxyz".split("");
+    const rows = [
+        "ABCDEFGHIJ",
+        "KLMNOPQRS",
+        "TUVWXYZ"
+    ];
 
-    letters.forEach(letter => {
-        const btn = document.createElement("button");
-btn.textContent = letter.toUpperCase();
+    rows.forEach(row => {
+        const rowDiv = document.createElement("div");
+        rowDiv.className = "keyboard-row";
 
-        btn.addEventListener("click", () => handleGuess(letter, btn));
-        keyboard.appendChild(btn);
+        row.split("").forEach(letter => {
+            const btn = document.createElement("button");
+            btn.className = "key";
+            btn.textContent = letter;
+            btn.dataset.letter = letter.toLowerCase();
+            btn.addEventListener("click", () => handleGuess(letter.toLowerCase(), btn));
+            rowDiv.appendChild(btn);
+        });
+
+        keyboard.appendChild(rowDiv);
     });
 }
+
 
 /* ============================================
    HANDLE GUESS
@@ -338,7 +376,7 @@ function showResult(title, message) {
     overlay.style.display = "flex";
 
     document.getElementById("playAgainBtn").onclick = () => window.location.reload();
-    document.getElementById("menuBtn").onclick = () => window.location.href = "front.html";
+    document.getElementById("menuBtn").onclick = () => window.location.href = "index.html";
 }
 
 
